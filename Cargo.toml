@@ -39,14 +39,14 @@ backtrace = "0.3"
 uuid = { version = "1.29", features = ["v4"] }
 
 # Database
-rusqlite = { version = "0.41", features = [
+rusqlite = { version = "0.43", features = [
   "bundled",
   "rusqlite-macros",
   "extra_check",
 ] }
-rusqlite_migration = { version = "2.7", features = ["from-directory"] }
+rusqlite_migration = { version = "2.9", features = ["from-directory"] }
 include_dir = "0.7"
-r2d2_sqlite = { version = "0.36" }
+r2d2_sqlite = { version = "0.38" }
 r2d2 = { version = "0.8" }
 
 dirs = "7.0"                                     # Get user-specific directory paths
