@@ -102,10 +102,12 @@ impl App {
             return Ok(());
         };
 
-        if post.url.is_empty() {
-            self.open_post_comments(index, tx)?;
+        if let Some(url) = post.url.as_ref()
+            && !url.is_empty()
+        {
+            open::that_detached(url).context("failed to launch link opener")?;
         } else {
-            open::that_detached(&post.url).context("failed to launch link opener")?;
+            self.open_post_comments(index, tx)?;
         };
 
         self.mark_post_read(index, tx)
