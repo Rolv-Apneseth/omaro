@@ -22,7 +22,9 @@ pub struct Post {
     #[serde(deserialize_with = "deserialize_date_from_str")]
     pub created_at: DateTime<FixedOffset>,
     pub title: String,
-    pub url: String,
+    // null values for the URL field denote a meta/question post on lobste.rs
+    // itself. This was previously denoted by an empty string.
+    pub url: Option<String>,
     pub score: i32,
     pub comment_count: u32,
     pub submitter_user: String,
